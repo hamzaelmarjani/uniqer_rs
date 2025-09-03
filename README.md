@@ -21,7 +21,7 @@ Add `uniqer_rs` to your `Cargo.toml` file:
 
 ```toml
 [dependencies]
-uniqer_rs = "0.0.1"
+uniqer_rs = "0.0.2"
 ```
 
 ## Usage
