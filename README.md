@@ -21,7 +21,7 @@ Add `uniqer_rs` to your `Cargo.toml` file:
 
 ```toml
 [dependencies]
-uniqer_rs = "0.0.2"
+uniqer_rs = "0.0.3"
 ```
 
 ## Usage
@@ -32,16 +32,16 @@ Here are some examples of how to use `uniqer`. All length-based methods return a
 use uniqer_rs::{Uniqer, UniqerError};
 
 fn main() -> Result<(), UniqerError> {
-    // 1. Alphanumeric ID (letters + numbers)
-    let id = Uniqer::new().unique_id(16)?;
+    // 1. Alphanumeric ID (letters + numbers), custom length is 16
+    let id = Uniqer::new().with_length(16).unique_id()?;
     println!("Alphanumeric ID: {}", id);
 
     // 2. Numeric-only ID
-    let num_id = Uniqer::new().unique_number(8)?;
+    let num_id = Uniqer::new().unique_number()?;
     println!("Numeric ID:      {}", num_id);
 
     // 3. Alphabetic-only ID (no numbers)
-    let text_id = Uniqer::new().unique_id_no_numbers(10)?;
+    let text_id = Uniqer::new().unique_id_no_numbers()?;
     println!("Alphabetic ID:   {}", text_id);
 
     // 4. UUID v1 (time-based)
@@ -68,7 +68,7 @@ If you request an ID with a length shorter than 8 characters, the methods will r
 use uniqer_rs::{Uniqer, UniqerError};
 
 fn main() {
-    let result = Uniqer::new().unique_id(5);
+    let result = Uniqer::new().width_length(5).unique_id();
     match result {
         Ok(id) => println!("Generated ID: {}", id),
         Err(UniqerError::LengthTooShort(len)) => {
